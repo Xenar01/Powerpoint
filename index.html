@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sidebar Launcher Demo</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+  .app {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    height: 100vh;
+    background: #f4f5f7;
+  }
+
+  aside {
+    background: #1f2937;
+    color: #f9fafb;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+  }
+
+  aside h1 {
+    font-size: 18px;
+    margin: 0 0 12px;
+    letter-spacing: 0.5px;
+    color: #93c5fd;
+  }
+
+  .site-btn {
+    appearance: none;
+    border: 1px solid #374151;
+    background: #111827;
+    color: #e5e7eb;
+    padding: 12px 14px;
+    font-size: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s, border-color 0.15s, transform 0.05s;
+  }
+  .site-btn:hover { background: #1e3a8a; border-color: #3b82f6; }
+  .site-btn:active { transform: translateY(1px); }
+  .site-btn.active {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #fff;
+  }
+
+  main {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .viewer-frame {
+    flex: 1;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .viewer-bar {
+    background: #e2e8f0;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: #475569;
+    border-bottom: 1px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .viewer-bar .dots { display: flex; gap: 6px; }
+  .viewer-bar .dot { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; }
+  .viewer-bar .url { font-family: ui-monospace, Menlo, monospace; color: #334155; }
+
+  iframe#viewer {
+    flex: 1;
+    width: 100%;
+    border: 0;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <h1>SITES</h1>
+    <button class="site-btn" data-url="https://en.wikipedia.org/wiki/Main_Page">Wikipedia</button>
+    <button class="site-btn" data-url="https://developer.mozilla.org/">MDN Web Docs</button>
+    <button class="site-btn" data-url="https://www.openstreetmap.org/">OpenStreetMap</button>
+    <button class="site-btn" data-url="https://example.com/">Example.com</button>
+    <button class="site-btn" data-url="https://archive.org/">Internet Archive</button>
+  </aside>
+  <main>
+    <div class="viewer-frame">
+      <div class="viewer-bar">
+        <span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+        <span class="url" id="url-label"></span>
+      </div>
+      <iframe id="viewer" title="Embedded site viewer"></iframe>
+    </div>
+  </main>
+</div>
+
+<script>
+  const buttons = document.querySelectorAll('.site-btn');
+  const viewer = document.getElementById('viewer');
+  const urlLabel = document.getElementById('url-label');
+
+  function load(url, btn) {
+    viewer.src = url;
+    urlLabel.textContent = url;
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => load(btn.dataset.url, btn));
+  });
+
+  load(buttons[0].dataset.url, buttons[0]);
+</script>
+</body>
+</html>
